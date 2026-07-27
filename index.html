@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>给妈妈的生日惊喜</title>
+  <!-- 微信分享配置（内联SVG封面，免外链） -->
+  <meta property="og:title" content="给妈妈的生日惊喜">
+  <meta property="og:description" content="岁月从不喧哗，却把爱缝进每一道褶皱里。轻触点亮，仪式感为您开启。">
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='16' fill='%23fdfbf7'/%3E%3Ccircle cx='60' cy='60' r='40' fill='%23f5f0e6'/%3E%3Ctext x='50%25' y='50%25' font-family='system-ui' font-size='28' fill='%234a4a4a' text-anchor='middle' dy='.3em'%3E🎂%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #fdfbf7; --bg-mesh: radial-gradient(ellipse at 20% 80%, #f5f0e6 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, #f8f4ee 0%, transparent 50%);
+      --text: #2c2c2c; --text-sub: #6b6b6b; --accent: #c9a88c; --accent-hover: #b8947a;
+      --card-bg: rgba(255, 255, 255, 0.65); --card-border: rgba(255, 255, 255, 0.4); --shadow: rgba(0, 0, 0, 0.04);
+      --flame-core: #ffeb99; --flame-mid: #ff9933; --flame-glow: rgba(255, 153, 51, 0.3);
+      --safe-top: env(safe-area-inset-top); --safe-bottom: env(safe-area-inset-bottom);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121218; --bg-mesh: radial-gradient(ellipse at 20% 80%, #1a1a24 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, #1e1e28 0%, transparent 50%);
+        --text: #e8e8ec; --text-sub: #9a9aa5; --accent: #d4a373; --accent-hover: #c9956b;
+        --card-bg: rgba(30, 30, 38, 0.7); --card-border: rgba(255, 255, 255, 0.08); --shadow: rgba(0, 0, 0, 0.3);
+        --flame-core: #fff4d6; --flame-mid: #ffb366; --flame-glow: rgba(255, 179, 102, 0.4);
+      }
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg); background-image: var(--bg-mesh);
+      color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: calc(var(--safe-top) + 1.5rem) 1.25rem calc(var(--safe-bottom) + 2rem);
+      overflow-x: hidden; transition: background 0.5s, color 0.5s;
+    }
+    .scene { width: 100%; max-width: 360px; text-align: center; position: relative; }
+    
+    /* 蜡烛 */
+    .candle-wrap { position: relative; width: 72px; height: 96px; margin: 0 auto 2.4rem; cursor: pointer; user-select: none; }
+    .candle-body { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 38px; height: 58px; background: linear-gradient(135deg, #e8d5c4, #c9a88c); border-radius: 6px 6px 10px 10px; box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+    .flame {
+      position: absolute; top: -28px; left: 50%; transform: translateX(-50%) scale(0);
+      width: 16px; height: 26px; pointer-events: none;
+      background: radial-gradient(circle at 50% 80%, var(--flame-core), var(--flame-mid), transparent);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      opacity: 0; transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      filter: blur(0.5px);
+    }
+    .flame.lit { transform: translateX(-50%) scale(1); opacity: 1; animation: flicker 2.2s infinite alternate; }
+    @keyframes flicker {
+      0%, 100% { transform: translateX(-50%) scale(1) rotate(-2deg); filter: blur(0.5px); }
+      25% { transform: translateX(-50%) scale(1.04) rotate(1.5deg); filter: blur(0.3px); }
+      50% { transform: translateX(-50%) scale(1.08) rotate(2.5deg); filter: blur(0.6px); }
+      75% { transform: translateX(-50%) scale(1.02) rotate(-1deg); filter: blur(0.4px); }
+    }
+
+    /* 卡片 */
+    .card {
+      background: var(--card-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border); border-radius: 22px;
+      padding: 2.2rem 1.6rem 2rem; box-shadow: 0 10px 32px var(--shadow);
+      opacity: 0; transform: translateY(28px) scale(0.98); transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card.show { opacity: 1; transform: translateY(0) scale(1); }
+    h1 { font-size: clamp(1.35rem, 5vw, 1.55rem); font-weight: 600; margin-bottom: 0.7rem; letter-spacing: 0.04em; }
+    .subtitle { font-size: 0.85rem; color: var(--text-sub); font-style: italic; margin-bottom: 1.3rem; }
+    .text { line-height: 1.85; font-size: clamp(0.9rem, 3.5vw, 0.95rem); color: var(--text-sub); text-align: left; margin-bottom: 1.5rem; }
+    .text p { margin-bottom: 0.75rem; opacity: 0; transform: translateY(12px); transition: all 0.7s ease; }
+    .card.show .text p { opacity: 1; transform: translateY(0); }
+    .text p:nth-child(1) { transition-delay: 0.3s; }
+    .text p:nth-child(2) { transition-delay: 0.6s; }
+    .signature { text-align: center; font-size: 0.82rem; color: var(--text-sub); margin-top: 1.6rem; opacity: 0; transition: opacity 0.8s ease 0.9s; }
+    .card.show .signature { opacity: 1; }
+
+    /* 按钮 */
+    .controls { margin-top: 2rem; display: flex; gap: 12px; justify-content: center; }
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #fff; border: none; padding: 0.72rem 1.4rem; border-radius: 999px;
+      font-size: 0.9rem; font-weight: 500; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(201, 168, 140, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:active { transform: scale(0.95); box-shadow: 0 2px 8px rgba(201, 168, 140, 0.2); }
+    .hint { margin-top: 1.2rem; font-size: 0.72rem; color: var(--text-sub); opacity: 0.7; }
+
+    /* 打印优化 */
+    @media print {
+      body { background: #fff !important; padding: 2rem !important; }
+      .card { background: #fff !important; border: 1px solid #eee !important; box-shadow: none !important; }
+      .controls, .hint { display: none !important; }
+      .flame { opacity: 1 !important; transform: translateX(-50%) scale(1) !important; animation: none !important; }
+      .text p { opacity: 1 !important; transform: none !important; }
+      .signature { opacity: 1 !important; }
+    }
+
+    /* 长按暗色模式提示 */
+    .toast {
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: rgba(0,0,0,0.75); color: #fff; padding: 0.5rem 1rem; border-radius: 999px;
+      font-size: 0.75rem; opacity: 0; pointer-events: none; transition: all 0.3s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="candle-wrap" id="candle">
+      <div class="candle-body"></div>
+      <div class="flame" id="flame"></div>
+    </div>
+    <div class="card" id="card">
+      <h1>致我最亲爱的妈妈</h1>
+      <p class="subtitle">“岁月从不喧哗，却把爱缝进每一道褶皱里。”</p>
+      <div class="text">
+        <p>以前总觉得长大很远，后来才发觉，您眼角的细纹是我拔节生长的刻度。感谢您用无数个清晨与黄昏，把柴米油盐熬成诗。那些没说出口的“谢谢”，都藏在您递来的热汤、深夜留的灯、和永远为我敞开的家门里。</p>
+        <p>今天不想祝永远年轻，只愿时光对您温柔。愿您少些操劳，多些属于自己的晴空；愿健康常伴，欢喜长存。</p>
+      </div>
+      <p class="signature">—— 您的孩子，敬上</p>
+      <div class="controls">
+        <button class="btn" id="lightBtn">✨ 点亮烛光</button>
+        <button class="btn" id="saveBtn">📥 保存贺卡</button>
+      </div>
+      <p class="hint">长按屏幕 2 秒可切换护眼暗色模式</p>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // 零依赖音频：Web Audio API 生成温暖长音，兼容 iOS/Android/微信
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let ctx = new AudioCtx();
+    function playTone() {
+      if (ctx.state === 'suspended') ctx.resume();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(220, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 1.2);
+      gain.gain.setValueAtTime(0, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.12, ctx.currentTime + 0.4);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 2.5);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 2.5);
+    }
+
+    const candle = document.getElementById('candle');
+    const flame = document.getElementById('flame');
+    const card = document.getElementById('card');
+    const lightBtn = document.getElementById('lightBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const toast = document.getElementById('toast');
+    let isLit = false;
+
+    function lightCandle() {
+      if (isLit) return;
+      isLit = true;
+      flame.classList.add('lit');
+      card.classList.add('show');
+      playTone();
+      lightBtn.textContent = '🎵 正在播放';
+      lightBtn.disabled = true;
+      showToast('烛光已为您点亮，愿时光温柔');
+    }
+
+    candle.addEventListener('click', lightCandle);
+    lightBtn.addEventListener('click', (e) => { e.stopPropagation(); lightCandle(); });
+    saveBtn.addEventListener('click', () => { window.print(); showToast('已唤起系统保存/分享'); });
+
+    // 长按切换暗色模式
+    let pressTimer;
+    document.body.addEventListener('touchstart', () => {
+      pressTimer = setTimeout(() => {
+        document.documentElement.classList.toggle('dark');
+        const isDark = document.documentElement.classList.contains('dark');
+        showToast(isDark ? '已切换暗色护眼模式' : '已切换明亮模式');
+      }, 800);
+    });
+    document.body.addEventListener('touchend', () => clearTimeout(pressTimer));
+    document.body.addEventListener('touchmove', () => clearTimeout(pressTimer));
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    // 防双击缩放
+    document.addEventListener('dblclick', e => e.preventDefault());
+  </script>
+</body>
+</html>
